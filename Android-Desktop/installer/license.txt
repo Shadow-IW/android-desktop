@@ -1,0 +1,8 @@
+Android Desktop
+
+هذه نسخة تجريبية. بعد التثبيت ينزّل البرنامج مكونات أندرويد من Google (عدة جيجابايت).
+استخدام هذه المكونات يخضع لشروط Android SDK:
+https://developer.android.com/studio/terms
+
+This is an early test build. Android components are downloaded from Google after installation
+and are subject to the Android SDK terms at the link above.

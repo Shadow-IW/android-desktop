@@ -1,0 +1,24 @@
+android_app {
+    name: "WindowBridgeHome",
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    sdk_version: "current",
+    min_sdk_version: "29",
+    product_specific: true,
+    jni_libs: ["libwindowbridge_guest"],
+    compile_multilib: "64",
+    overrides: [
+        "Launcher3", "Camera2", "Gallery2", "Music", "Calendar", "DeskClock",
+        "Contacts", "Email", "QuickSearchBox", "Browser2", "messaging",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libwindowbridge_guest",
+    srcs: ["jni/x86_64/libwindowbridge_guest.so"],
+    compile_multilib: "64",
+    arch: { x86_64: {} },
+    enabled: true,
+    product_specific: true,
+}
