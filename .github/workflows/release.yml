@@ -1,0 +1,23 @@
+name: Release
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Android-Desktop
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y nsis gcc-mingw-w64-x86-64
+      - run: rustup target add x86_64-pc-windows-gnu
+      - run: cargo test
+      - run: sh release.sh
+        env:
+          UPDATE_REPO: ${{ github.repository }}
+      - run: |
+          V=$(sed -n 1p dist/version.txt)
+          gh release create "v$V" dist/Android-Desktop-Setup.exe dist/version.txt --title "v$V" --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
